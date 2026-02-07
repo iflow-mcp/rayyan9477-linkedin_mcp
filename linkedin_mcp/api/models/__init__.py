@@ -11,12 +11,11 @@ __all__ = [
     'JobSearchFilter',
     'JobDetails',
     'Profile',
-    'Company',
     'Education',
     'Experience',
     'Skill',
     'ContactInfo',
-    
+
     # Request/Response models
     'JobSearchRequest',
     'JobSearchResponse',
@@ -24,7 +23,7 @@ __all__ = [
     'ProfileResponse',
     'ApplyToJobRequest',
     'ApplyToJobResponse',
-    
+
     # Enums
     'JobType',
     'ExperienceLevel',
@@ -38,7 +37,6 @@ from .common import (
     JobSearchFilter,
     JobDetails,
     Profile,
-    Company,
     Education,
     Experience,
     Skill,

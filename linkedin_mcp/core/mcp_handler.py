@@ -136,6 +136,10 @@ class MCPHandler:
             
             # Profile methods
             "linkedin.getProfile": self._handle_get_profile,
+            # MCP Standard methods
+            "initialize": self._handle_initialize,
+            "tools/list": self._handle_tools_list,
+            "tools/call": self._handle_tools_call,
             "linkedin.updateProfile": self._handle_update_profile,
             
             # Company methods
@@ -403,3 +407,181 @@ class MCPHandler:
             raise Exception("Job ID is required")
         
         return self.job_search.save_job(job_id)
+    # Missing handlers
+    def _handle_update_profile(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle update profile request"""
+        return self.profile.update_profile(params)
+
+    def _handle_search_companies(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle search companies request"""
+        return self.profile.search_companies(params.get("keywords", ""), params.get("count", 10))
+
+    def _handle_unsave_job(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle unsave job request"""
+        job_id = params.get("jobId")
+        if not job_id:
+            raise Exception("Job ID is required")
+        return self.job_search.unsave_job(job_id)
+
+    def _handle_get_resume_templates(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle get resume templates request"""
+        return self.resume_generator.get_templates()
+
+    def _handle_get_cover_letter_templates(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle get cover letter templates request"""
+        return self.cover_letter_generator.get_templates()
+
+    def _handle_track_application(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle track application request"""
+        application_id = params.get("applicationId")
+        if not application_id:
+            raise Exception("Application ID is required")
+        return self.job_application.track_application(application_id)
+
+    def _handle_withdraw_application(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle withdraw application request"""
+        application_id = params.get("applicationId")
+        if not application_id:
+            raise Exception("Application ID is required")
+        return self.job_application.withdraw_application(application_id)
+
+    def _handle_get_connections(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle get connections request"""
+        return self.profile.get_connections(params.get("count", 10))
+
+    def _handle_send_connection_request(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle send connection request"""
+        profile_id = params.get("profileId")
+        message = params.get("message", "")
+        if not profile_id:
+            raise Exception("Profile ID is required")
+        return self.profile.send_connection_request(profile_id, message)
+
+    def _handle_accept_connection_request(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle accept connection request"""
+        request_id = params.get("requestId")
+        if not request_id:
+            raise Exception("Request ID is required")
+        return self.profile.accept_connection_request(request_id)
+
+    def _handle_send_message(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle send message request"""
+        recipient_id = params.get("recipientId")
+        message = params.get("message")
+        if not recipient_id or not message:
+            raise Exception("Recipient ID and message are required")
+        return self.profile.send_message(recipient_id, message)
+
+    def _handle_get_messages(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle get messages request"""
+        return self.profile.get_messages(params.get("count", 10))
+
+    def _handle_get_message_thread(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle get message thread request"""
+        thread_id = params.get("threadId")
+        if not thread_id:
+            raise Exception("Thread ID is required")
+        return self.profile.get_message_thread(thread_id)
+
+    def _handle_get_post(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle get post request"""
+        post_id = params.get("postId")
+        if not post_id:
+            raise Exception("Post ID is required")
+        return self.profile.get_post(post_id)
+
+    def _handle_create_post(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle create post request"""
+        content = params.get("content")
+        if not content:
+            raise Exception("Content is required")
+        return self.profile.create_post(content)
+
+    def _handle_like_post(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle like post request"""
+        post_id = params.get("postId")
+        if not post_id:
+            raise Exception("Post ID is required")
+        return self.profile.like_post(post_id)
+
+    def _handle_comment_on_post(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle comment on post request"""
+        post_id = params.get("postId")
+        comment = params.get("comment")
+        if not post_id or not comment:
+            raise Exception("Post ID and comment are required")
+        return self.profile.comment_on_post(post_id, comment)
+
+    def _handle_get_notifications(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle get notifications request"""
+        return self.profile.get_notifications(params.get("count", 10))
+
+    def _handle_mark_notification_as_read(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle mark notification as read request"""
+        notification_id = params.get("notificationId")
+        if not notification_id:
+            raise Exception("Notification ID is required")
+        return self.profile.mark_notification_as_read(notification_id)
+
+    def _handle_get_privacy_settings(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle get privacy settings request"""
+        return self.profile.get_privacy_settings()
+
+    def _handle_update_privacy_settings(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle update privacy settings request"""
+        return self.profile.update_privacy_settings(params)
+
+    def _handle_get_email_preferences(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle get email preferences request"""
+        return self.profile.get_email_preferences()
+
+    def _handle_update_email_preferences(self, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Handle update email preferences request"""
+        return self.profile.update_email_preferences(params)
+
+    async def _handle_initialize(self, params: Dict[str, Any], request_id: Any = None) -> Dict[str, Any]:
+        """Handle MCP initialize request"""
+        return {
+            "protocolVersion": "2024-11-05",
+            "capabilities": {
+                "tools": {}
+            },
+            "serverInfo": {
+                "name": "linkedin-mcp",
+                "version": "0.1.0"
+            }
+        }
+
+    async def _handle_tools_list(self, params: Dict[str, Any], request_id: Any = None) -> Dict[str, Any]:
+        """Handle tools/list request"""
+        tools = []
+        for method_name in self.method_handlers.keys():
+            tools.append({
+                "name": method_name,
+                "description": f"LinkedIn {method_name.replace('linkedin.', '')} operation"
+            })
+        return {"tools": tools}
+
+    async def _handle_tools_call(self, params: Dict[str, Any], request_id: Any = None) -> Dict[str, Any]:
+        """Handle tools/call request"""
+        tool_name = params.get("name")
+        arguments = params.get("arguments", {})
+        
+        if not tool_name:
+            raise Exception("Tool name is required")
+        
+        # Call the handler
+        handler = self.method_handlers.get(tool_name)
+        if not handler:
+            raise Exception(f"Unknown tool: {tool_name}")
+        
+        result = handler(params=arguments, request_id=None)
+        
+        return {
+            "content": [
+                {
+                    "type": "text",
+                    "text": json.dumps(result)
+                }
+            ]
+        }

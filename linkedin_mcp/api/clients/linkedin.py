@@ -182,7 +182,7 @@ class LinkedInAPIClient:
         query = '&'.join(f"{k}={v}" for k, v in params.items())
         return f"{self.AUTH_URL}/authorization?{query}"
     
-    @retry(config=DEFAULT_RETRY_CONFIG)
+    @retry()
     async def exchange_code_for_token(self, code: str) -> LinkedInSessionState:
         """
         Exchange an authorization code for an access token.
@@ -245,7 +245,7 @@ class LinkedInAPIClient:
         except aiohttp.ClientError as e:
             raise NetworkError("Network error during token exchange") from e
     
-    @retry(config=DEFAULT_RETRY_CONFIG)
+    @retry()
     async def refresh_access_token(self, refresh_token: Optional[str] = None) -> LinkedInSessionState:
         """
         Refresh an expired access token using a refresh token.

@@ -1,0 +1,123 @@
+2026-02-07 02:21:11,507 - linkedin-mcp - INFO - Initializing MCP handler
+2026-02-07 02:21:11,508 - linkedin-mcp - ERROR - Fatal error: 'MCPHandler' object has no attribute '_handle_update_profile'
+Traceback (most recent call last):
+  File "/app/auto-mcp-upload/data/3951/server.py", line 197, in run_server
+    return asyncio.run(main())
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/app/auto-mcp-upload/data/3951/server.py", line 150, in main
+    server = LinkedInMCPServer()
+             ^^^^^^^^^^^^^^^^^^^
+  File "/app/auto-mcp-upload/data/3951/server.py", line 45, in __init__
+    self.handler = MCPHandler()
+                   ^^^^^^^^^^^^
+  File "/app/auto-mcp-upload/data/3951/linkedin_mcp/core/mcp_handler.py", line 139, in __init__
+    "linkedin.updateProfile": self._handle_update_profile,
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'MCPHandler' object has no attribute '_handle_update_profile'
+2026-02-07 02:21:36,790 - linkedin-mcp - INFO - Initializing MCP handler
+2026-02-07 02:21:36,791 - linkedin-mcp - INFO - Registered 36 MCP methods
+2026-02-07 02:21:36,792 - linkedin-mcp - INFO - LinkedIn MCP Server initialized
+2026-02-07 02:21:36,792 - linkedin-mcp - INFO - LinkedIn MCP Server started. Reading from stdin...
+2026-02-07 02:21:40,882 - asyncio - ERROR - Exception in callback LinkedInMCPServer._setup_signal_handlers.<locals>.<lambda>() at /app/auto-mcp-upload/data/3951/server.py:57
+handle: <Handle LinkedInMCPServer._setup_signal_handlers.<locals>.<lambda>() at /app/auto-mcp-upload/data/3951/server.py:57>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/asyncio/events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "/app/auto-mcp-upload/data/3951/server.py", line 57, in <lambda>
+    lambda s=sig: asyncio.create_task(self.shutdown(s.signal == signal.SIGINT))
+                                                    ^^^^^^^^
+AttributeError: 'Signals' object has no attribute 'signal'
+2026-02-07 02:22:09,451 - linkedin-mcp - INFO - Initializing MCP handler
+2026-02-07 02:22:09,452 - linkedin-mcp - INFO - Registered 36 MCP methods
+2026-02-07 02:22:09,453 - linkedin-mcp - INFO - LinkedIn MCP Server initialized
+2026-02-07 02:22:09,453 - linkedin-mcp - INFO - LinkedIn MCP Server started. Reading from stdin...
+2026-02-07 02:22:09,453 - linkedin-mcp - INFO - Processing request: initialize (ID: 1)
+2026-02-07 02:22:09,453 - linkedin-mcp - INFO - Processing request: initialize (ID: 1)
+2026-02-07 02:22:09,454 - linkedin-mcp - WARNING - Method not found: initialize
+2026-02-07 02:22:13,543 - asyncio - ERROR - Exception in callback LinkedInMCPServer._setup_signal_handlers.<locals>.<lambda>() at /app/auto-mcp-upload/data/3951/server.py:57
+handle: <Handle LinkedInMCPServer._setup_signal_handlers.<locals>.<lambda>() at /app/auto-mcp-upload/data/3951/server.py:57>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/asyncio/events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "/app/auto-mcp-upload/data/3951/server.py", line 57, in <lambda>
+    lambda s=sig: asyncio.create_task(self.shutdown(s.signal == signal.SIGINT))
+                                                    ^^^^^^^^
+AttributeError: 'Signals' object has no attribute 'signal'
+2026-02-07 02:22:13,543 - asyncio - ERROR - Exception in callback LinkedInMCPServer._setup_signal_handlers.<locals>.<lambda>() at /app/auto-mcp-upload/data/3951/server.py:57
+handle: <Handle LinkedInMCPServer._setup_signal_handlers.<locals>.<lambda>() at /app/auto-mcp-upload/data/3951/server.py:57>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/asyncio/events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "/app/auto-mcp-upload/data/3951/server.py", line 57, in <lambda>
+    lambda s=sig: asyncio.create_task(self.shutdown(s.signal == signal.SIGINT))
+                                                    ^^^^^^^^
+AttributeError: 'Signals' object has no attribute 'signal'
+2026-02-07 02:24:34,907 - linkedin-mcp - INFO - Initializing MCP handler
+2026-02-07 02:24:34,908 - linkedin-mcp - INFO - Registered 39 MCP methods
+2026-02-07 02:24:34,908 - linkedin-mcp - INFO - LinkedIn MCP Server initialized
+2026-02-07 02:24:34,908 - linkedin-mcp - INFO - LinkedIn MCP Server started. Reading from stdin...
+2026-02-07 02:24:34,909 - linkedin-mcp - INFO - Processing request: initialize (ID: 1)
+2026-02-07 02:24:34,909 - linkedin-mcp - INFO - Processing request: initialize (ID: 1)
+2026-02-07 02:24:34,909 - linkedin-mcp - ERROR - Unexpected error processing initialize
+Traceback (most recent call last):
+  File "/app/auto-mcp-upload/data/3951/linkedin_mcp/core/mcp_handler.py", line 233, in process_request
+    result = await handler(params=request.params or {}, request_id=request.id)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: MCPHandler._handle_initialize() got an unexpected keyword argument 'request_id'
+2026-02-07 02:24:43,412 - asyncio - ERROR - Exception in callback LinkedInMCPServer._setup_signal_handlers.<locals>.<lambda>() at /app/auto-mcp-upload/data/3951/server.py:57
+handle: <Handle LinkedInMCPServer._setup_signal_handlers.<locals>.<lambda>() at /app/auto-mcp-upload/data/3951/server.py:57>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/asyncio/events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "/app/auto-mcp-upload/data/3951/server.py", line 57, in <lambda>
+    lambda s=sig: asyncio.create_task(self.shutdown(s.signal == signal.SIGINT))
+                                                    ^^^^^^^^
+AttributeError: 'Signals' object has no attribute 'signal'
+2026-02-07 02:24:43,413 - asyncio - ERROR - Exception in callback LinkedInMCPServer._setup_signal_handlers.<locals>.<lambda>() at /app/auto-mcp-upload/data/3951/server.py:57
+handle: <Handle LinkedInMCPServer._setup_signal_handlers.<locals>.<lambda>() at /app/auto-mcp-upload/data/3951/server.py:57>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/asyncio/events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "/app/auto-mcp-upload/data/3951/server.py", line 57, in <lambda>
+    lambda s=sig: asyncio.create_task(self.shutdown(s.signal == signal.SIGINT))
+                                                    ^^^^^^^^
+AttributeError: 'Signals' object has no attribute 'signal'
+2026-02-07 02:25:49,221 - linkedin-mcp - INFO - Initializing MCP handler
+2026-02-07 02:25:49,222 - linkedin-mcp - INFO - Registered 39 MCP methods
+2026-02-07 02:25:49,222 - linkedin-mcp - INFO - LinkedIn MCP Server initialized
+2026-02-07 02:25:49,222 - linkedin-mcp - INFO - LinkedIn MCP Server started. Reading from stdin...
+2026-02-07 02:25:49,223 - linkedin-mcp - INFO - Processing request: initialize (ID: 1)
+2026-02-07 02:25:49,223 - linkedin-mcp - INFO - Processing request: initialize (ID: 1)
+2026-02-07 02:25:49,223 - linkedin-mcp - ERROR - Unexpected error processing initialize
+Traceback (most recent call last):
+  File "/app/auto-mcp-upload/data/3951/linkedin_mcp/core/mcp_handler.py", line 233, in process_request
+    result = await handler(params=request.params or {}, request_id=request.id)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: MCPHandler._handle_initialize() got an unexpected keyword argument 'request_id'
+2026-02-07 02:25:51,931 - asyncio - ERROR - Exception in callback LinkedInMCPServer._setup_signal_handlers.<locals>.<lambda>() at /app/auto-mcp-upload/data/3951/server.py:57
+handle: <Handle LinkedInMCPServer._setup_signal_handlers.<locals>.<lambda>() at /app/auto-mcp-upload/data/3951/server.py:57>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/asyncio/events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "/app/auto-mcp-upload/data/3951/server.py", line 57, in <lambda>
+    lambda s=sig: asyncio.create_task(self.shutdown(s.signal == signal.SIGINT))
+                                                    ^^^^^^^^
+AttributeError: 'Signals' object has no attribute 'signal'
+2026-02-07 02:25:51,932 - asyncio - ERROR - Exception in callback LinkedInMCPServer._setup_signal_handlers.<locals>.<lambda>() at /app/auto-mcp-upload/data/3951/server.py:57
+handle: <Handle LinkedInMCPServer._setup_signal_handlers.<locals>.<lambda>() at /app/auto-mcp-upload/data/3951/server.py:57>
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/asyncio/events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "/app/auto-mcp-upload/data/3951/server.py", line 57, in <lambda>
+    lambda s=sig: asyncio.create_task(self.shutdown(s.signal == signal.SIGINT))
+                                                    ^^^^^^^^
+AttributeError: 'Signals' object has no attribute 'signal'

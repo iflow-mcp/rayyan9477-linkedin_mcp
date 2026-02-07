@@ -206,7 +206,7 @@ class LinkedInAPIClient:
             
         return default_headers
     
-    @retry(**NETWORK_RETRY_CONFIG.dict())
+    @retry(max_attempts=5, initial_delay=1.0, max_delay=30.0)
     async def _make_request(
         self,
         method: str,

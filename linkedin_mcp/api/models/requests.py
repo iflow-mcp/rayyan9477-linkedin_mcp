@@ -6,7 +6,7 @@ sent to the LinkedIn API endpoints.
 """
 
 from typing import Dict, List, Optional, Union
-from pydantic import BaseModel, Field, HttpUrl, validator
+from pydantic import BaseModel, Field, HttpUrl, field_validator
 
 from .common import JobSearchFilter
 from .enums import JobType, ExperienceLevel, LocationType
@@ -22,7 +22,7 @@ class JobSearchRequest(BaseModel):
     location: Optional[str] = Field(None, description="Location filter")
     company: Optional[str] = Field(None, description="Company name filter")
     job_type: Optional[Union[JobType, List[JobType]]] = Field(
-        None, 
+        None,
         description="Type of job(s) to search for"
     )
     experience_level: Optional[Union[ExperienceLevel, List[ExperienceLevel]]] = Field(
@@ -35,7 +35,7 @@ class JobSearchRequest(BaseModel):
     )
     date_posted: Optional[str] = Field(
         None,
-        regex=r'^(past-24h|past-week|past-month|any-time)$',
+        pattern=r'^(past-24h|past-week|past-month|any-time)$',
         description="Time period when jobs were posted"
     )
     remote: Optional[bool] = Field(
@@ -52,8 +52,9 @@ class JobSearchRequest(BaseModel):
         default_factory=PaginationParams,
         description="Pagination parameters"
     )
-    
-    @validator('job_type', 'experience_level', 'location_type', pre=True)
+
+    @field_validator('job_type', 'experience_level', 'location_type', mode='before')
+    @classmethod
     def convert_single_to_list(cls, v):
         """Convert single values to a single-item list for consistency."""
         if v is None:
@@ -109,7 +110,7 @@ class ConnectionRequest(BaseModel):
 class PostEngagementRequest(BaseModel):
     """Request model for engaging with a post (like, comment, share)."""
     post_urn: str = Field(..., description="URN of the post to engage with")
-    action: str = Field(..., regex=r'^(like|comment|share|react)$', 
+    action: str = Field(..., pattern=r'^(like|comment|share|react)$',
                        description="Type of engagement")
     content: Optional[str] = Field(
         None,
@@ -117,18 +118,20 @@ class PostEngagementRequest(BaseModel):
     )
     reaction_type: Optional[str] = Field(
         None,
-        regex=r'^(LIKE|CELEBRATION|SUPPORT|LOVE|INSIGHTFUL|CURIOUS)$',
+        pattern=r'^(LIKE|CELEBRATION|SUPPORT|LOVE|INSIGHTFUL|CURIOUS)$',
         description="Required for 'react' action"
     )
-    
-    @validator('content')
-    def validate_content(cls, v, values):
-        if values.get('action') in ['comment', 'share'] and not v:
-            raise ValueError(f"Content is required for {values['action']} action")
+
+    @field_validator('content')
+    @classmethod
+    def validate_content(cls, v, info):
+        if info.data.get('action') in ['comment', 'share'] and not v:
+            raise ValueError(f"Content is required for {info.data['action']} action")
         return v
-    
-    @validator('reaction_type')
-    def validate_reaction_type(cls, v, values):
-        if values.get('action') == 'react' and not v:
+
+    @field_validator('reaction_type')
+    @classmethod
+    def validate_reaction_type(cls, v, info):
+        if info.data.get('action') == 'react' and not v:
             raise ValueError("reaction_type is required for 'react' action")
         return v

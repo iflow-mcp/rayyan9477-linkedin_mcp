@@ -7,17 +7,17 @@ This package contains the LinkedIn API client implementation and related models.
 __all__ = [
     # Clients
     'LinkedInAPIClient',
-    
+
     # Models
     'LinkedInSessionState',
     'JobSearchFilter',
     'JobDetails',
     'Profile',
-    
+
     # Errors
-    'LinkedInAPIError',
-    'LinkedInAuthError',
-    'LinkedInRateLimitError',
+    'APIError',
+    'AuthenticationError',
+    'RateLimitError',
 ]
 
 # Import client and models for easier access
@@ -28,8 +28,8 @@ from .models.common import (
     JobDetails,
     Profile,
 )
-from .exceptions import (
-    LinkedInAPIError,
-    LinkedInAuthError,
-    LinkedInRateLimitError,
+from ..core.exceptions import (
+    APIError,
+    AuthenticationError,
+    RateLimitError,
 )
